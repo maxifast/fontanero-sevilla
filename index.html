@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FONTANERO-SEVILLA | Сантехнік Севілья | Plumber Seville</title>
+    <meta name="description" content="Fontanero profesional en Sevilla. Reparaciones, instalaciones, urgencias 24h. Hablamos Español, Українська, English.">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="images/logo.jpg" type="image/jpeg">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            /* Palette Seville / Terracotta + Water Blue */
+            --primary-color: #C04E35; /* Terracotta / Almagra */
+            --primary-light: #fbe9e7; /* Light Terracotta BG */
+            --primary-dark: #963a25;  /* Darker shade for hover */
+            
+            --accent-blue: #0277bd;   /* Ceramic/Water Blue */
+            --accent-blue-light: #e1f5fe; /* Light Blue BG */
+            
+            --urgent-red: #922B21;    /* Deep Brick Red */
+            --whatsapp-green: #25D366;
+            --bg-warm: #FCF6F2;       /* Warm light background */
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, "Helvetica Neue", Arial, sans-serif;
+            overflow-x: hidden;
+            color: #4a4a4a;
+        }
+
+        /* --- Global Headings (Terracotta) --- */
+        h2, h3 {
+            color: var(--primary-color);
+        }
+
+        /* --- Bootstrap Overrides --- */
+        .text-primary {
+            color: var(--primary-color) !important;
+        }
+        .text-blue {
+            color: var(--accent-blue) !important;
+        }
+        .bg-light {
+            background-color: var(--bg-warm) !important;
+        }
+        
+        /* Buttons */
+        .btn-primary {
+            background-color: var(--primary-color) !important;
+            border-color: var(--primary-color) !important;
+        }
+        .btn-primary:hover {
+            background-color: var(--primary-dark) !important;
+            border-color: var(--primary-dark) !important;
+        }
+        .btn-blue {
+            background-color: var(--accent-blue) !important;
+            border-color: var(--accent-blue) !important;
+            color: white !important;
+        }
+        .btn-blue:hover {
+            background-color: #01579b !important;
+            border-color: #01579b !important;
+        }
+
+        /* --- Language Switching Logic --- */
+        [data-lang] {
+            display: none;
+        }
+        body.lang-es [data-lang="es"],
+        body.lang-ua [data-lang="ua"],
+        body.lang-en [data-lang="en"] {
+            display: block;
+        }
+        /* Inline elements fix */
+        span[data-lang], b[data-lang], i[data-lang] {
+            display: none; 
+        }
+        body.lang-es span[data-lang="es"],
+        body.lang-ua span[data-lang="ua"],
+        body.lang-en span[data-lang="en"] {
+            display: inline;
+        }
+
+        /* --- Header --- */
+        .navbar {
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .lang-btn {
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin: 0 2px;
+            border: 1px solid #ddd;
+            color: #666;
+        }
+        .lang-btn.active {
+            background-color: var(--accent-blue); /* Blue for language selection */
+            color: white;
+            border-color: var(--accent-blue);
+        }
+
+        /* --- Hero Section --- */
+        .hero-section {
+            /* Fallback color if image is missing */
+            background: linear-gradient(rgba(2, 50, 80, 0.6), rgba(60, 20, 10, 0.5)), url('images/hero-bg.jpg'); 
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+        .hero-title {
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            font-size: 2.5rem;
+        }
+
+        /* --- Features (Icons = Terracotta, Border = Blue) --- */
+        .feature-box {
+            padding: 30px 20px;
+            text-align: center;
+            transition: transform 0.3s;
+            height: 100%;
+            border-radius: 10px;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--accent-blue); /* Blue Top Border */
+        }
+        .feature-box:hover {
+            transform: translateY(-5px);
+        }
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--primary-color); /* Terracotta Icons */
+            margin-bottom: 20px;
+        }
+
+        /* --- Pricing Cards (Header = Blue, Tags = Terracotta) --- */
+        .price-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: 0.3s;
+            overflow: hidden;
+            height: 100%;
+        }
+        .price-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        .card-header-custom {
+            background: var(--accent-blue); /* Blue Header */
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+        .card-urgent .card-header-custom {
+            background: var(--urgent-red);
+            animation: pulse-red 2s infinite;
+        }
+        .price-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .price-list li {
+            padding: 12px 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .price-list li:last-child {
+            border-bottom: none;
+        }
+        .price-tag {
+            font-weight: 700;
+            color: var(--primary-color); /* Terracotta Text */
+            background: var(--primary-light); /* Light Terracotta BG */
+            padding: 2px 8px;
+            border-radius: 5px;
+        }
+        .urgent-price {
+            color: var(--urgent-red);
+            font-weight: bold;
+        }
+
+        @keyframes pulse-red {
+            0% { box-shadow: 0 0 0 0 rgba(146, 43, 33, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(146, 43, 33, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(146, 43, 33, 0); }
+        }
+
+        /* --- Before/After Slider (Terracotta vs Blue) --- */
+        .carousel-item img {
+            height: 400px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        .badge-before { 
+            position: absolute; top: 20px; left: 20px; 
+            background: var(--primary-color); /* Terracotta Badge */
+            color: white; padding: 5px 15px; border-radius: 5px; 
+        }
+        .badge-after { 
+            position: absolute; top: 20px; left: 20px; 
+            background: var(--accent-blue); /* Blue Badge */
+            color: white; padding: 5px 15px; border-radius: 5px; 
+        }
+
+        /* --- Reviews --- */
+        .review-card-modern {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+            height: 100%;
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+        .review-card-modern:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.1);
+        }
+        .review-stars {
+            color: #FF9F43; /* Orange/Gold */
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        .review-text {
+            font-style: italic;
+            color: #555;
+            margin-bottom: 25px;
+            font-size: 1rem;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+        .review-author {
+            font-weight: 800;
+            color: var(--accent-blue); /* Blue Name */
+            font-size: 1rem;
+            display: block;
+            margin-bottom: 2px;
+        }
+        .review-location {
+            font-size: 0.85rem;
+            color: #999;
+        }
+
+
+        /* --- Carousel Customization --- */
+        #workCarousel .carousel-control-prev,
+        #workCarousel .carousel-control-next {
+            height: 400px;
+            width: 60px;
+            top: 0;
+            bottom: auto;
+            opacity: 0.8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #workCarousel .carousel-control-prev { left: -10px; }
+        #workCarousel .carousel-control-next { right: -10px; }
+        
+        @media (max-width: 768px) {
+            #workCarousel .carousel-control-prev,
+            #workCarousel .carousel-control-next {
+                width: 40px;
+            }
+        }
+
+        /* --- Contact Form --- */
+        .contact-section {
+            background-color: var(--bg-warm);
+        }
+        .btn-whatsapp-large {
+            background-color: var(--whatsapp-green);
+            color: white;
+            font-weight: bold;
+            width: 100%;
+            padding: 15px;
+            border-radius: 50px;
+            border: none;
+            font-size: 1.2rem;
+            transition: 0.3s;
+        }
+        .btn-whatsapp-large:hover {
+            background-color: #1ebc57;
+            color: white;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.4);
+        }
+
+        /* Floating WhatsApp Button */
+        .floating-wa {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--whatsapp-green);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 30px;
+            line-height: 60px;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+            z-index: 1000;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease;
+        }
+        .floating-wa:hover { 
+            color: white; 
+            transform: scale(1.1);
+        }
+
+    </style>
+</head>
+<body class="lang-es"> <!-- Default Language Class -->
+
+    <!-- NAVIGATION -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <!-- Logo Image -->
+                <img src="images/logo.jpg" alt="Logo Fontanero Sevilla" height="60" class="me-2 rounded-circle shadow-sm">
+                <div class="d-flex flex-column">
+                    <span style="font-weight: 800; line-height: 1; color: var(--primary-color);">FONTANERO</span>
+                    <span style="font-size: 0.8rem; letter-spacing: 2px; color: var(--accent-blue);">SEVILLA</span>
+                </div>
+            </a>
+            
+            <div class="d-flex align-items-center ms-auto">
+                <div class="lang-switcher me-3">
+                    <button class="btn btn-sm lang-btn active" onclick="setLang('es')">ES</button>
+                    <button class="btn btn-sm lang-btn" onclick="setLang('ua')">UA</button>
+                    <button class="btn btn-sm lang-btn" onclick="setLang('en')">EN</button>
+                </div>
+                <!-- Blue Phone Button -->
+                <a href="tel:+34644925799" class="btn btn-blue d-none d-md-block fw-bold shadow-sm">
+                    <i class="fa-solid fa-phone me-1"></i> 644 925 799
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="hero-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <h1 class="hero-title mb-3" data-lang="es">Fontanero Profesional en Sevilla. <br><span class="text-warning">Rápido y Económico.</span></h1>
+                    <h1 class="hero-title mb-3" data-lang="ua">Професійний сантехнік у Севільї. <br><span class="text-warning">Швидко та недорого.</span></h1>
+                    <h1 class="hero-title mb-3" data-lang="en">Professional Plumber in Seville. <br><span class="text-warning">Fast & Affordable.</span></h1>
+                    
+                    <p class="lead mb-4 fw-bold" style="text-shadow: 1px 1px 2px black;">
+                        <span data-lang="es">Reparaciones, instalaciones, desatascos. Precios honestos.</span>
+                        <span data-lang="ua">Ремонт, монтаж, усунення засмічень. Чесні ціни.</span>
+                        <span data-lang="en">Repairs, installations, unclogging. Honest prices.</span>
+                    </p>
+                    
+                    <a href="#contact" class="btn btn-success btn-lg px-5 py-3 rounded-pill fw-bold shadow">
+                        <i class="fa-brands fa-whatsapp me-2"></i> 
+                        <span data-lang="es">Pedir Cita</span>
+                        <span data-lang="ua">Замовити</span>
+                        <span data-lang="en">Book Now</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- BENEFITS (Icons Terracotta, Border Blue) -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row g-4">
+                <!-- Benefit 1 -->
+                <div class="col-md-3 col-6">
+                    <div class="feature-box">
+                        <i class="fa-solid fa-file-invoice-dollar feature-icon"></i>
+                        <h5 class="fw-bold" data-lang="es">Precio Cerrado</h5>
+                        <h5 class="fw-bold" data-lang="ua">Фіксована ціна</h5>
+                        <h5 class="fw-bold" data-lang="en">Fixed Price</h5>
+                        <p class="small text-muted mb-0" data-lang="es">Sin sorpresas finales.</p>
+                        <p class="small text-muted mb-0" data-lang="ua">Відома заздалегідь.</p>
+                        <p class="small text-muted mb-0" data-lang="en">No surprises.</p>
+                    </div>
+                </div>
+                <!-- Benefit 2 -->
+                <div class="col-md-3 col-6">
+                    <div class="feature-box">
+                        <i class="fa-solid fa-language feature-icon"></i>
+                        <h5 class="fw-bold" data-lang="es">Hablamos su idioma</h5>
+                        <h5 class="fw-bold" data-lang="ua">Говоримо вашою мовою</h5>
+                        <h5 class="fw-bold" data-lang="en">We speak your language</h5>
+                        <p class="small text-muted mb-0">ES / UA / RU / EN</p>
+                    </div>
+                </div>
+                <!-- Benefit 3 -->
+                <div class="col-md-3 col-6">
+                    <div class="feature-box">
+                        <i class="fa-solid fa-truck-fast feature-icon"></i>
+                        <h5 class="fw-bold" data-lang="es">Materiales</h5>
+                        <h5 class="fw-bold" data-lang="ua">Матеріали</h5>
+                        <h5 class="fw-bold" data-lang="en">Materials</h5>
+                        <p class="small text-muted mb-0" data-lang="es">Compra y transporte +25€</p>
+                        <p class="small text-muted mb-0" data-lang="ua">Купівля та доставка +25€</p>
+                        <p class="small text-muted mb-0" data-lang="en">Purchase & Delivery +25€</p>
+                    </div>
+                </div>
+                <!-- Benefit 4 -->
+                <div class="col-md-3 col-6">
+                    <div class="feature-box">
+                        <i class="fa-solid fa-broom feature-icon"></i>
+                        <h5 class="fw-bold" data-lang="es">Limpieza</h5>
+                        <h5 class="fw-bold" data-lang="ua">Чистота</h5>
+                        <h5 class="fw-bold" data-lang="en">Cleaning</h5>
+                        <p class="small text-muted mb-0" data-lang="es">Retirada de escombros incl.</p>
+                        <p class="small text-muted mb-0" data-lang="ua">Вивезення старої сантехніки</p>
+                        <p class="small text-muted mb-0" data-lang="en">Old plumbing removal incl.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING (Headers Blue, Prices Terracotta) -->
+    <section class="py-5" id="prices">
+        <div class="container">
+            <h2 class="text-center fw-bold mb-5">
+                <span data-lang="es">Tarifas 2026</span>
+                <span data-lang="ua">Прайс-лист 2026</span>
+                <span data-lang="en">Price List 2026</span>
+            </h2>
+
+            <div class="row g-4">
+                <!-- WC -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="price-card bg-white h-100">
+                        <div class="card-header-custom">
+                            <i class="fa-solid fa-toilet me-2"></i> WC / Inodoro
+                        </div>
+                        <ul class="price-list">
+                            <li>
+                                <span data-lang="es">Sustitución WC</span><span data-lang="ua">Заміна унітазу</span><span data-lang="en">WC Replacement</span>
+                                <span class="price-tag">90€</span>
+                            </li>
+                            <li>
+                                <span data-lang="es">Mecanismo cisterna</span><span data-lang="ua">Механізм бачка</span><span data-lang="en">Cistern mechanism</span>
+                                <span class="price-tag">50€</span>
+                            </li>
+                            <li>
+                                <span data-lang="es">Desmontaje difícil</span><span data-lang="ua">Складний демонтаж</span><span data-lang="en">Hard removal</span>
+                                <span class="price-tag">90€</span>
+                            </li>
+                            <li class="bg-light text-muted small">
+                                <i class="fa-solid fa-truck me-1"></i> <span data-lang="es">Transporte nuevo</span><span data-lang="ua">Доставка нового</span><span data-lang="en">Delivery</span>: +25€
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- TAPS -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="price-card bg-white h-100">
+                        <div class="card-header-custom">
+                            <i class="fa-solid fa-faucet me-2"></i>
+                            <span data-lang="es">Grifería</span><span data-lang="ua">Крали/Змішувачі</span><span data-lang="en">Taps</span>
+                        </div>
+                        <ul class="price-list">
+                            <li>
+                                <span data-lang="es">Cocina</span><span data-lang="ua">Кухня</span><span data-lang="en">Kitchen</span>
+                                <span class="price-tag">60€</span>
+                            </li>
+                            <li>
+                                <span data-lang="es">Baño / Ducha</span><span data-lang="ua">Ванна / Душ</span><span data-lang="en">Bath / Shower</span>
+                                <span class="price-tag">45€</span>
+                            </li>
+                            <li>
+                                <span data-lang="es">Columna ducha</span><span data-lang="ua">Душ зі стійкою</span><span data-lang="en">Shower column</span>
+                                <span class="price-tag">85€</span>
+                            </li>
+                            <li>
+                                <span data-lang="es">Llaves de escuadra</span><span data-lang="ua">Кутові краники</span><span data-lang="en">Angle valves</span>
+                                <span class="price-tag">+10€</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- KITCHEN -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="price-card bg-white h-100">
+                        <div class="card-header-custom">
+                            <i class="fa-solid fa-sink me-2"></i>
+                            <span data-lang="es">Cocina & Termo</span><span data-lang="ua">Кухня і Бойлер</span><span data-lang="en">Kitchen & Boiler</span>
+                        </div>
+                        <ul class="price-list">
+                            <li>
+                                <span data-lang="es">Termo eléctrico</span><span data-lang="ua">Електробойлер</span><span data-lang="en">Electric boiler</span>
+                                <span class="price-tag">85€</span>
+                            </li>
+                            <li>
+                                <span data-lang="es">Fregadero</span><span data-lang="ua">Мийка</span><span data-lang="en">Kitchen Sink</span>
+                                <span class="price-tag">90€</span>
+                            </li>
+                            <li>
+                                <span data-lang="es">Modificar desagüe</span><span data-lang="ua">Переробка зливу</span><span data-lang="en">Drain modification</span>
+                                <span class="price-tag">85€</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- URGENCY -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="price-card card-urgent bg-white h-100">
+                        <div class="card-header-custom">
+                            <i class="fa-solid fa-triangle-exclamation me-2"></i>
+                            <span data-lang="es">URGENCIAS</span><span data-lang="ua">АВАРІЙНІ РОБОТИ</span><span data-lang="en">EMERGENCY</span>
+                        </div>
+                        <ul class="price-list">
+                            <li>
+                                <span data-lang="es">Desatascos</span><span data-lang="ua">Усунення засмічень</span><span data-lang="en">Unclogging</span>
+                                <span class="price-tag">60€</span>
+                            </li>
+                            <li>
+                                <span data-lang="es">Fuga (soldadura)</span><span data-lang="ua">Текти (пайка)</span><span data-lang="en">Leak (soldering)</span>
+                                <span class="urgent-price">>115€</span>
+                            </li>
+                            <li>
+                                <span data-lang="es">Salida Inmediata</span><span data-lang="ua">Терміновий виїзд</span><span data-lang="en">Urgent Call-out</span>
+                                <span class="urgent-price">80€</span>
+                            </li>
+                            <li class="small text-danger fst-italic text-center">
+                                <span data-lang="es">"Dejo todo y voy"</span><span data-lang="ua">"Кидаю все і їду"</span><span data-lang="en">"Drop everything"</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-3 text-muted small">
+                * <span data-lang="es">Materiales no incluidos (aprox 15-20€ según avería).</span>
+                  <span data-lang="ua">Матеріали оплачуються окремо (15-20€).</span>
+                  <span data-lang="en">Materials not included (approx 15-20€).</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO SLIDER -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h3 class="text-center fw-bold mb-4">
+                <span data-lang="es">Nuestros Trabajos</span>
+                <span data-lang="ua">Наші роботи</span>
+                <span data-lang="en">Our Work</span>
+            </h3>
+            
+            <div id="workCarousel" class="carousel slide" data-bs-ride="carousel">
+                <!-- Indicators -->
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#workCarousel" data-bs-slide-to="0" class="active" aria-current="true"></button>
+                    <button type="button" data-bs-target="#workCarousel" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#workCarousel" data-bs-slide-to="2"></button>
+                    <button type="button" data-bs-target="#workCarousel" data-bs-slide-to="3"></button>
+                    <button type="button" data-bs-target="#workCarousel" data-bs-slide-to="4"></button>
+                    <button type="button" data-bs-target="#workCarousel" data-bs-slide-to="5"></button>
+                </div>
+
+                <div class="carousel-inner">
+                    <!-- Slide 1 -->
+                    <div class="carousel-item active">
+                        <div class="row">
+                            <div class="col-6 position-relative">
+                                <img src="images/before1.jpg" class="d-block w-100" alt="Before 1" onerror="this.src='https://placehold.co/600x400/grey/white?text=Antes+1'">
+                                <span class="badge-before" data-lang="es">ANTES</span><span class="badge-before" data-lang="ua">ДО</span><span class="badge-before" data-lang="en">BEFORE</span>
+                            </div>
+                            <div class="col-6 position-relative">
+                                <img src="images/after1.jpg" class="d-block w-100" alt="After 1" onerror="this.src='https://placehold.co/600x400/0277bd/white?text=Despues+1'">
+                                <span class="badge-after" data-lang="es">DESPUÉS</span><span class="badge-after" data-lang="ua">ПІСЛЯ</span><span class="badge-after" data-lang="en">AFTER</span>
+                            </div>
+                        </div>
+                        <div class="text-center mt-3 mb-5 fw-bold">
+                            <span data-lang="es">1. Cambio de bañera por plato de ducha</span>
+                            <span data-lang="ua">1. Заміна ванни на душову кабіну</span>
+                            <span data-lang="en">1. Bathtub to shower conversion</span>
+                        </div>
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="carousel-item">
+                        <div class="row">
+                            <div class="col-6 position-relative">
+                                <img src="images/before2.jpg" class="d-block w-100" alt="Before 2" onerror="this.src='https://placehold.co/600x400/grey/white?text=Antes+2'">
+                                <span class="badge-before" data-lang="es">ANTES</span><span class="badge-before" data-lang="ua">ДО</span><span class="badge-before" data-lang="en">BEFORE</span>
+                            </div>
+                            <div class="col-6 position-relative">
+                                <img src="images/after2.jpg" class="d-block w-100" alt="After 2" onerror="this.src='https://placehold.co/600x400/0277bd/white?text=Despues+2'">
+                                <span class="badge-after" data-lang="es">DESPUÉS</span><span class="badge-after" data-lang="ua">ПІСЛЯ</span><span class="badge-after" data-lang="en">AFTER</span>
+                            </div>
+                        </div>
+                        <div class="text-center mt-3 mb-5 fw-bold">
+                            <span data-lang="es">2. Instalación de termo eléctrico nuevo</span>
+                            <span data-lang="ua">2. Встановлення нового бойлера</span>
+                            <span data-lang="en">2. New electric boiler installation</span>
+                        </div>
+                    </div>
+                    <!-- Slide 3 -->
+                    <div class="carousel-item">
+                        <div class="row">
+                            <div class="col-6 position-relative">
+                                <img src="images/before3.jpg" class="d-block w-100" alt="Before 3" onerror="this.src='https://placehold.co/600x400/grey/white?text=Antes+3'">
+                                <span class="badge-before" data-lang="es">ANTES</span><span class="badge-before" data-lang="ua">ДО</span><span class="badge-before" data-lang="en">BEFORE</span>
+                            </div>
+                            <div class="col-6 position-relative">
+                                <img src="images/after3.jpg" class="d-block w-100" alt="After 3" onerror="this.src='https://placehold.co/600x400/0277bd/white?text=Despues+3'">
+                                <span class="badge-after" data-lang="es">DESPUÉS</span><span class="badge-after" data-lang="ua">ПІСЛЯ</span><span class="badge-after" data-lang="en">AFTER</span>
+                            </div>
+                        </div>
+                        <div class="text-center mt-3 mb-5 fw-bold">
+                            <span data-lang="es">3. Reparación de fuga y cambio de sifón</span>
+                            <span data-lang="ua">3. Ремонт протікання та заміна сифона</span>
+                            <span data-lang="en">3. Leak repair and siphon replacement</span>
+                        </div>
+                    </div>
+                    <!-- Slide 4 -->
+                    <div class="carousel-item">
+                        <div class="row">
+                            <div class="col-6 position-relative">
+                                <img src="images/before4.jpg" class="d-block w-100" alt="Before 4" onerror="this.src='https://placehold.co/600x400/grey/white?text=Antes+4'">
+                                <span class="badge-before" data-lang="es">ANTES</span><span class="badge-before" data-lang="ua">ДО</span><span class="badge-before" data-lang="en">BEFORE</span>
+                            </div>
+                            <div class="col-6 position-relative">
+                                <img src="images/after4.jpg" class="d-block w-100" alt="After 4" onerror="this.src='https://placehold.co/600x400/0277bd/white?text=Despues+4'">
+                                <span class="badge-after" data-lang="es">DESPUÉS</span><span class="badge-after" data-lang="ua">ПІСЛЯ</span><span class="badge-after" data-lang="en">AFTER</span>
+                            </div>
+                        </div>
+                        <div class="text-center mt-3 mb-5 fw-bold">
+                            <span data-lang="es">4. Instalación completa de sanitarios (WC)</span>
+                            <span data-lang="ua">4. Повна установка сантехніки (унітаз)</span>
+                            <span data-lang="en">4. Complete toilet (WC) installation</span>
+                        </div>
+                    </div>
+                    <!-- Slide 5 -->
+                    <div class="carousel-item">
+                        <div class="row">
+                            <div class="col-6 position-relative">
+                                <img src="images/before5.jpg" class="d-block w-100" alt="Before 5" onerror="this.src='https://placehold.co/600x400/grey/white?text=Antes+5'">
+                                <span class="badge-before" data-lang="es">ANTES</span><span class="badge-before" data-lang="ua">ДО</span><span class="badge-before" data-lang="en">BEFORE</span>
+                            </div>
+                            <div class="col-6 position-relative">
+                                <img src="images/after5.jpg" class="d-block w-100" alt="After 5" onerror="this.src='https://placehold.co/600x400/0277bd/white?text=Despues+5'">
+                                <span class="badge-after" data-lang="es">DESPUÉS</span><span class="badge-after" data-lang="ua">ПІСЛЯ</span><span class="badge-after" data-lang="en">AFTER</span>
+                            </div>
+                        </div>
+                        <div class="text-center mt-3 mb-5 fw-bold">
+                            <span data-lang="es">5. Desatasco urgente de tubería</span>
+                            <span data-lang="ua">5. Аварійне прочищення труб</span>
+                            <span data-lang="en">5. Urgent pipe unclogging</span>
+                        </div>
+                    </div>
+                    <!-- Slide 6 -->
+                    <div class="carousel-item">
+                        <div class="row">
+                            <div class="col-6 position-relative">
+                                <img src="images/before6.jpg" class="d-block w-100" alt="Before 6" onerror="this.src='https://placehold.co/600x400/grey/white?text=Antes+6'">
+                                <span class="badge-before" data-lang="es">ANTES</span><span class="badge-before" data-lang="ua">ДО</span><span class="badge-before" data-lang="en">BEFORE</span>
+                            </div>
+                            <div class="col-6 position-relative">
+                                <img src="images/after6.jpg" class="d-block w-100" alt="After 6" onerror="this.src='https://placehold.co/600x400/0277bd/white?text=Despues+6'">
+                                <span class="badge-after" data-lang="es">DESPUÉS</span><span class="badge-after" data-lang="ua">ПІСЛЯ</span><span class="badge-after" data-lang="en">AFTER</span>
+                            </div>
+                        </div>
+                        <div class="text-center mt-3 mb-5 fw-bold">
+                            <span data-lang="es">6. Reforma de baño antiguo</span>
+                            <span data-lang="ua">6. Ремонт старої ванної кімнати</span>
+                            <span data-lang="en">6. Old bathroom renovation</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <button class="carousel-control-prev" type="button" data-bs-target="#workCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon bg-dark rounded-circle p-3" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#workCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon bg-dark rounded-circle p-3" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCESS (Alternating Colors) -->
+    <section class="py-5">
+        <div class="container text-center">
+            <h3 class="mb-5 fw-bold">
+                <span data-lang="es">Cómo trabajamos</span>
+                <span data-lang="ua">Як ми працюємо</span>
+                <span data-lang="en">How we work</span>
+            </h3>
+            <div class="row justify-content-center">
+                <div class="col-md-2 col-6 mb-4">
+                    <i class="fa-brands fa-whatsapp fa-3x text-success mb-3"></i>
+                    <p class="fw-bold">1. Foto / Video</p>
+                </div>
+                <div class="col-md-1 d-none d-md-block pt-2"><i class="fa-solid fa-arrow-right fa-2x text-muted"></i></div>
+                <div class="col-md-2 col-6 mb-4">
+                    <i class="fa-solid fa-calculator fa-3x text-blue mb-3"></i>
+                    <p class="fw-bold">2. <span data-lang="es">Presupuesto</span><span data-lang="ua">Оцінка</span><span data-lang="en">Estimate</span></p>
+                </div>
+                <div class="col-md-1 d-none d-md-block pt-2"><i class="fa-solid fa-arrow-right fa-2x text-muted"></i></div>
+                <div class="col-md-2 col-6 mb-4">
+                    <!-- Changed to Terracotta (text-primary) -->
+                    <i class="fa-solid fa-tools fa-3x text-primary mb-3"></i>
+                    <p class="fw-bold">3. <span data-lang="es">Reparación</span><span data-lang="ua">Ремонт</span><span data-lang="en">Repair</span></p>
+                </div>
+                <div class="col-md-1 d-none d-md-block pt-2"><i class="fa-solid fa-arrow-right fa-2x text-muted"></i></div>
+                <div class="col-md-2 col-6 mb-4">
+                    <!-- Changed to Blue (text-blue) -->
+                    <i class="fa-solid fa-hand-holding-dollar fa-3x text-blue mb-3"></i>
+                    <p class="fw-bold">4. <span data-lang="es">Pago</span><span data-lang="ua">Оплата</span><span data-lang="en">Payment</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h3 class="text-center mb-5 fw-bold">
+                <span data-lang="es">Opiniones de Clientes</span>
+                <span data-lang="ua">Відгуки клієнтів</span>
+                <span data-lang="en">Client Reviews</span>
+            </h3>
+            <div class="row g-4 justify-content-center">
+                
+                <!-- Review 1 -->
+                <div class="col-md-4">
+                    <div class="review-card-modern">
+                        <div class="review-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="review-text">
+                            "Profesionales de principio a fin. Cumplieron con los plazos y el montaje quedó perfecto. Muy recomendables para grandes instalaciones."
+                        </p>
+                        <div class="mt-auto">
+                            <span class="review-author">Maria Gonzalez</span>
+                            <span class="review-location">Triana, Sevilla</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="col-md-4">
+                    <div class="review-card-modern">
+                        <div class="review-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="review-text">
+                            "Дуже вдячний за оперативність. Майстер говорить нашою мовою, все пояснив. Ціна адекватна, якість роботи на висоті."
+                        </p>
+                        <div class="mt-auto">
+                            <span class="review-author">Oleksandr Boiko</span>
+                            <span class="review-location">Macarena, Sevilla</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="col-md-4">
+                    <div class="review-card-modern">
+                        <div class="review-stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="review-text">
+                            "Great team. They installed our water heater efficiently and very cleanly. We are very satisfied with the result."
+                        </p>
+                        <div class="mt-auto">
+                            <span class="review-author">John Smith</span>
+                            <span class="review-location">Nervión, Sevilla</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT FORM -->
+    <section class="py-5 contact-section" id="contact">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-8 col-lg-6">
+                    <div class="card shadow border-0">
+                        <div class="card-body p-4">
+                            <h3 class="text-center mb-4 fw-bold">
+                                <span data-lang="es">Contactar ahora</span>
+                                <span data-lang="ua">Зв'язатися зараз</span>
+                                <span data-lang="en">Contact Now</span>
+                            </h3>
+                            
+                            <form id="whatsappForm" onsubmit="sendToWhatsapp(event)">
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold" data-lang="es">Nombre</label>
+                                    <label class="form-label fw-bold" data-lang="ua">Ім'я</label>
+                                    <label class="form-label fw-bold" data-lang="en">Name</label>
+                                    <input type="text" class="form-control" id="uName" required>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label fw-bold" data-lang="es">Zona / Barrio</label>
+                                    <label class="form-label fw-bold" data-lang="ua">Район</label>
+                                    <label class="form-label fw-bold" data-lang="en">Zone</label>
+                                    <input type="text" class="form-control" id="uZone" placeholder="ej. Triana, Nervión, Centro" required>
+                                </div>
+                                
+                                <!-- Select for Spanish -->
+                                <div class="mb-4" data-lang="es">
+                                    <label class="form-label fw-bold">Servicio</label>
+                                    <select class="form-select" id="uServiceES">
+                                        <option value="⚠️ URGENCIA">⚠️ URGENCIA</option>
+                                        <option value="WC / Inodoro">WC / Inodoro</option>
+                                        <option value="Grifería / Grifo">Grifería / Grifo</option>
+                                        <option value="Termo Eléctrico">Termo Eléctrico</option>
+                                        <option value="Desatasco">Desatasco</option>
+                                        <option value="Fuga de Agua">Fuga de Agua</option>
+                                        <option value="Otro">Otro</option>
+                                    </select>
+                                </div>
+
+                                <!-- Select for Ukrainian -->
+                                <div class="mb-4" data-lang="ua">
+                                    <label class="form-label fw-bold">Послуга</label>
+                                    <select class="form-select" id="uServiceUA">
+                                        <option value="⚠️ АВАРІЯ">⚠️ АВАРІЯ</option>
+                                        <option value="Унітаз">Унітаз</option>
+                                        <option value="Змішувач / Кран">Змішувач / Кран</option>
+                                        <option value="Бойлер">Бойлер</option>
+                                        <option value="Засмічення">Засмічення</option>
+                                        <option value="Протікання">Протікання</option>
+                                        <option value="Інше">Інше</option>
+                                    </select>
+                                </div>
+
+                                <!-- Select for English -->
+                                <div class="mb-4" data-lang="en">
+                                    <label class="form-label fw-bold">Service</label>
+                                    <select class="form-select" id="uServiceEN">
+                                        <option value="⚠️ EMERGENCY">⚠️ EMERGENCY</option>
+                                        <option value="Toilet / WC">Toilet / WC</option>
+                                        <option value="Tap / Faucet">Tap / Faucet</option>
+                                        <option value="Water Heater">Water Heater</option>
+                                        <option value="Unclogging">Unclogging</option>
+                                        <option value="Leak">Leak</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+
+                                <button type="submit" class="btn-whatsapp-large">
+                                    <i class="fa-brands fa-whatsapp me-2"></i>
+                                    <span data-lang="es">Enviar a WhatsApp</span>
+                                    <span data-lang="ua">Відправити в WhatsApp</span>
+                                    <span data-lang="en">Send to WhatsApp</span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-dark text-white py-4 mt-auto">
+        <div class="container text-center">
+            <p class="mb-1">&copy; 2026 FONTANERO-SEVILLA</p>
+            <small class="text-white-50">
+                Triana - Los Remedios - Nervión - Casco Antiguo - Macarena - Sevilla Este
+            </small>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/34644925799" class="floating-wa" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Language Switching Logic
+        function setLang(lang) {
+            document.body.className = 'lang-' + lang;
+            const buttons = document.querySelectorAll('.lang-btn');
+            buttons.forEach(btn => {
+                if(btn.textContent.toLowerCase() === lang) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+        }
+
+        // WhatsApp Sending Logic
+        function sendToWhatsapp(e) {
+            e.preventDefault();
+            const phoneNumber = "34644925799"; 
+            const name = document.getElementById('uName').value;
+            const zone = document.getElementById('uZone').value;
+            
+            // Determine current language and get the correct service value
+            const currentLang = document.body.className.replace('lang-', '');
+            let service = "";
+            let greeting = "Hola, necesito un fontanero.";
+
+            if(currentLang === 'es') {
+                service = document.getElementById('uServiceES').value;
+                greeting = "Hola, necesito un fontanero.";
+            } else if(currentLang === 'ua') {
+                service = document.getElementById('uServiceUA').value;
+                greeting = "Привіт, потрібен сантехнік.";
+            } else if(currentLang === 'en') {
+                service = document.getElementById('uServiceEN').value;
+                greeting = "Hello, I need a plumber.";
+            } else {
+                // Fallback
+                service = document.getElementById('uServiceES').value;
+            }
+
+            const message = `${greeting}%0A%0A👤 *Nombre:* ${name}%0A📍 *Zona:* ${zone}%0A🔧 *Servicio:* ${service}`;
+            window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
+        }
+    </script>
+</body>
+</html>
